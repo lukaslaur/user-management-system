@@ -21,11 +21,9 @@ function Login() {
                 password
             });
 
-            // Store token and user data
             localStorage.setItem('token', response.data.token);
             localStorage.setItem('user', JSON.stringify(response.data.user));
 
-            // Navigate to dashboard
             navigate('/dashboard');
         } catch (err) {
             setError(err.response?.data?.message || 'Login failed');
@@ -62,9 +60,6 @@ function Login() {
                                 required
                                 placeholder="Enter your password"
                             />
-                            <Form.Text className="text-muted">
-                                Note: Any non-empty password is acceptable
-                            </Form.Text>
                         </Form.Group>
 
                         <Button 

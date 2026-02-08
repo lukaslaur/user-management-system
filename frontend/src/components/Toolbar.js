@@ -77,7 +77,6 @@ function Toolbar({ selectedUsers, onActionComplete, disabled }) {
             </div>
             
             <ButtonGroup>
-                {/* Block button with text */}
                 <Button 
                     variant="warning" 
                     onClick={handleBlock}
@@ -89,7 +88,6 @@ function Toolbar({ selectedUsers, onActionComplete, disabled }) {
                     Block
                 </Button>
                 
-                {/* Unblock button with icon only */}
                 <Button 
                     variant="success" 
                     onClick={handleUnblock}
@@ -99,9 +97,7 @@ function Toolbar({ selectedUsers, onActionComplete, disabled }) {
                 >
                     <FontAwesomeIcon icon={faCheckCircle} />
                     <span className="visually-hidden">Unblock</span>
-                </Button>
-                
-                {/* Delete button with icon only */}
+                </Button>   
                 <Button 
                     variant="danger" 
                     onClick={handleDelete}
@@ -113,7 +109,6 @@ function Toolbar({ selectedUsers, onActionComplete, disabled }) {
                     <span className="visually-hidden">Delete</span>
                 </Button>
                 
-                {/* Delete unverified button with icon only */}
                 <Button 
                     variant="outline-danger" 
                     onClick={handleDeleteUnverified}

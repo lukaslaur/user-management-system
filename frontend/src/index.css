@@ -37,12 +37,10 @@
   box-shadow: 0 2px 10px rgba(0,0,0,0.1);
 }
 
-/* Ensure proper text alignment in table cells */
 .table td, .table th {
   vertical-align: middle;
 }
 
-/* Custom tooltip styling */
 .custom-tooltip {
   position: relative;
   display: inline-block;

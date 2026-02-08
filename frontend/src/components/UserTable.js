@@ -13,7 +13,6 @@ function UserTable() {
     const [error, setError] = useState('');
     const [selectAll, setSelectAll] = useState(false);
 
-    // Note: Fetch users on component mount
     useEffect(() => {
         fetchUsers();
     }, []);
@@ -26,13 +25,11 @@ function UserTable() {
             setError('');
         } catch (err) {
             setError(err.response?.data?.message || 'Failed to fetch users');
-            // Important: Auth errors are handled by axios interceptor
         } finally {
             setLoading(false);
         }
     };
 
-    // Handle individual checkbox selection
     const handleSelectUser = (userId) => {
         setSelectedUsers(prev => {
             if (prev.includes(userId)) {
@@ -43,7 +40,6 @@ function UserTable() {
         });
     };
 
-    // Handle select all/deselect all
     const handleSelectAll = (e) => {
         if (e.target.checked) {
             const allUserIds = users.map(user => user.id);
@@ -55,14 +51,12 @@ function UserTable() {
         }
     };
 
-    // Format date for display
     const formatDate = (dateString) => {
         if (!dateString) return 'Never';
         const date = new Date(dateString);
         return date.toLocaleString();
     };
 
-    // Get status badge class
     const getStatusClass = (status) => {
         switch (status) {
             case 'active': return 'status-active';
@@ -72,7 +66,6 @@ function UserTable() {
         }
     };
 
-    // Get status display text
     const getStatusText = (status) => {
         switch (status) {
             case 'active': return 'Active';
@@ -82,15 +75,11 @@ function UserTable() {
         }
     };
 
-    // Callback for toolbar actions
     const handleActionComplete = (message) => {
-        // Refresh user list
         fetchUsers();
-        // Clear selection after action
         setSelectedUsers([]);
         setSelectAll(false);
         
-        // Show success message (could be enhanced with toast notification)
         alert(message);
     };
 
@@ -107,7 +96,6 @@ function UserTable() {
         <div className="table-container">
             {error && <Alert variant="danger">{error}</Alert>}
             
-            {/* Important: Toolbar component */}
             <Toolbar 
                 selectedUsers={selectedUsers}
                 onActionComplete={handleActionComplete}
@@ -118,7 +106,6 @@ function UserTable() {
                 <thead>
                     <tr>
                         <th style={{ width: '50px' }}>
-                            {/* Note: Checkbox without label in header */}
                             <Form.Check
                                 type="checkbox"
                                 checked={selectAll}
@@ -156,7 +143,6 @@ function UserTable() {
                         users.map(user => (
                             <tr key={getUniqIdValue()}>
                                 <td>
-                                    {/* Nota bene: Checkbox without label in each row */}
                                     <Form.Check
                                         type="checkbox"
                                         checked={selectedUsers.includes(user.id)}

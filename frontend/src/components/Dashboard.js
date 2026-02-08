@@ -45,7 +45,6 @@ function Dashboard() {
                     Manage all registered users. Select users using checkboxes and use toolbar actions.
                 </p>
                 
-                {/* Important: User table with toolbar above it */}
                 <UserTable />
             </Container>
         </>

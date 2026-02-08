@@ -18,7 +18,6 @@ function Register() {
         setError('');
         setSuccess('');
 
-        // Validation
         if (password !== confirmPassword) {
             setError('Passwords do not match');
             return;
@@ -40,11 +39,9 @@ function Register() {
 
             setSuccess(response.data.message);
             
-            // Store token and user data for immediate login
             localStorage.setItem('token', response.data.token);
             localStorage.setItem('user', JSON.stringify(response.data.user));
 
-            // Navigate to dashboard after short delay
             setTimeout(() => {
                 navigate('/dashboard');
             }, 3000);
@@ -98,9 +95,6 @@ function Register() {
                                 placeholder="Enter password"
                                 minLength="1"
                             />
-                            <Form.Text className="text-muted">
-                                Note: Any non-empty password (even one character) is acceptable
-                            </Form.Text>
                         </Form.Group>
 
                         <Form.Group className="mb-3">
